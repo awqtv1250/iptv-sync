@@ -1,0 +1,30 @@
+name: sync-source2
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch source2 and push to Worker KV
+        env:
+          SOURCE2_URL: ${{ secrets.SOURCE2_URL }}
+          UPDATE_TOKEN: ${{ secrets.UPDATE_TOKEN }}
+        run: |
+          curl -fsSL -A "Mozilla/5.0" "$SOURCE2_URL" -o playlist.m3u
+          grep -q "#EXTINF" playlist.m3u
+          curl -fsS -X POST -H "Authorization: Bearer $UPDATE_TOKEN" --data-binary @playlist.m3u https://live.good0.cc.cd/internal/update-source2
+          echo
+      - name: Daily heartbeat commit
+        run: |
+          if [ "$(date -u +%H)" = "00" ] && [ "$(date -u +%M)" -lt 10 ]; then
+            date -u +%F > .heartbeat
+            git config user.name "github-actions"
+            git config user.email "actions@github.com"
+            git add .heartbeat
+            git diff --cached --quiet || git commit -m "heartbeat [skip ci]" && git push
+          fi
