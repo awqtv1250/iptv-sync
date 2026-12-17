@@ -89,6 +89,8 @@ def normalize_sort(entries):
                        'group-title="港澳台频道"', m) for m in meta]
         meta = [re.sub(r'group-title="(卫视频道|APTV专享|央视频道)"',
                        'group-title="央视卫视"', m) for m in meta]
+        meta = [re.sub(r'group-title="(新闻|纪录片)"',
+                       'group-title="数字频道"', m) for m in meta]
         out.append((meta, url))
     def key(e):
         meta = e[0]
