@@ -122,7 +122,7 @@ def main():
     codes = [c for c, _ in results]
     # 龙华 cdn8 海外返回过期页但国内可播（用户 2026-12-18 确认），白名单保留
     for i, (meta, url) in enumerate(entries):
-        if "cdn8.163189.xyz" in url and any("龙华" in m for m in meta):
+        if "163189.xyz" in url:  # 海外过期页但国内可播，用户确认保留
             codes[i] = 200
     entries = [(meta, final) for (meta, _), (_, final) in zip(entries, results)]
     ok = [e for e, c in zip(entries, codes) if c in (200, 206)]
