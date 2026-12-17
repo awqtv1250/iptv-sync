@@ -38,14 +38,27 @@ def parse(text):
 
 
 def check(url):
+    """Return (code, final_url). 200 with an HTML error page body
+    (403/expired pages) counts as 0, not playable. Short-link hosts
+    (r.jdshipin.com) are resolved to their final URL because TV
+    players fail on the multi-redirect chain (user report 2026-12-18)."""
     req = urllib.request.Request(url, headers={**UA, "Range": "bytes=0-1023"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            return r.status if r.read(1024) else 0
+            head = r.read(1024)
+            if not head:
+                return 0, url
+            low = head.lstrip().lower()
+            if low.startswith(b"<html") or low.startswith(b"<!doctype"):
+                return 0, url
+            final = r.geturl()
+            if "r.jdshipin.com" in url and final != url:
+                return r.status, final
+            return r.status, url
     except urllib.error.HTTPError as e:
-        return e.code
+        return e.code, url
     except Exception:
-        return 0
+        return 0, url
 
 
 def fetch(url):
@@ -71,7 +84,9 @@ def main():
     if not entries:
         sys.exit("suxuang upstream returned no channels; keeping old files")
     with concurrent.futures.ThreadPoolExecutor(WORKERS) as ex:
-        codes = list(ex.map(lambda e: check(e[1]), entries))
+        results = list(ex.map(lambda e: check(e[1]), entries))
+    codes = [c for c, _ in results]
+    entries = [(meta, final) for (meta, _), (_, final) in zip(entries, results)]
     ok = [e for e, c in zip(entries, codes) if c in (200, 206)]
     dead = [e for e, c in zip(entries, codes) if c in (404, 500)]
     other = [e for e, c in zip(entries, codes) if c not in (200, 206, 404, 500)]
@@ -86,15 +101,18 @@ def main():
     try:
         free_entries = parse(fetch(os.environ.get("FREETV_URL", FREETV_DEFAULT)))
         with concurrent.futures.ThreadPoolExecutor(WORKERS) as ex:
-            fcodes = list(ex.map(lambda e: check(e[1]), free_entries))
+            fresults = list(ex.map(lambda e: check(e[1]), free_entries))
+        fcodes = [c for c, _ in fresults]
+        free_entries = [(m, f) for (m, _), (_, f) in zip(free_entries, fresults)]
         # one retry for failures before dropping
         idx = [i for i, c in enumerate(fcodes) if c not in (200, 206)]
         if idx:
             with concurrent.futures.ThreadPoolExecutor(16) as ex:
                 retry = list(ex.map(lambda i: check(free_entries[i][1]), idx))
-            for i, c in zip(idx, retry):
+            for i, (c, final) in zip(idx, retry):
                 if c in (200, 206):
                     fcodes[i] = c
+                    free_entries[i] = (free_entries[i][0], final)
         free_ok = [e for e, c in zip(free_entries, fcodes) if c in (200, 206)]
         if len(free_ok) < len(free_entries) * 0.3:
             print(f"freetv only {len(free_ok)}/{len(free_entries)} ok; skipping freetv in merge")
