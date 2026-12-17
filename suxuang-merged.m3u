@@ -179,6 +179,12 @@ https://cdn3.indevs.in/stream/live/iqiyi/
 https://cdn3.indevs.in/stream/live/hxt/
 #EXTINF:-1 tvg-name="Astro AOD" tvg-logo="https://live.fanmingming.cn/tv/Astro AOD.png" group-title="港澳台频道",Astro AOD
 http://php.jdshipin.com/TVOD/iptv.php?id=aod
+#EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://img.freetv.us.ci/CHC%E5%8A%A8%E4%BD%9C%E7%94%B5%E5%BD%B1.png" group-title="港澳台频道",CHC动作电影
+http://120.238.94.82:9901/tsfile/live/1052_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="CHC家庭影院" tvg-name="CHC家庭影院" tvg-logo="https://img.freetv.us.ci/CHC%E5%AE%B6%E5%BA%AD%E5%BD%B1%E9%99%A2.png" group-title="港澳台频道",CHC家庭影院
+http://120.238.94.82:9901/tsfile/live/1051_1.m3u8?key=txiptv&playlive=1&authid=0
+#EXTINF:-1 tvg-id="CHC影迷电影" tvg-name="CHC影迷电影" tvg-logo="https://img.freetv.us.ci/CHC%E5%BD%B1%E8%BF%B7%E7%94%B5%E5%BD%B1.png" group-title="港澳台频道",CHC影迷电影
+http://38.75.136.137:98/gslb/dsdqpub/chchd.m3u8?auth=testpub
 #EXTINF:-1 tvg-id="CNA" tvg-name="CNA" tvg-logo="https://img.freetv.us.ci/CNA.png" group-title="港澳台频道",CNA
 http://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_4.m3u8?zshijd
 #EXTINF:-1 tvg-id="HOY TV" tvg-name="HOY TV" tvg-logo="https://img.freetv.us.ci/HOYTV.png" group-title="港澳台频道",HOY TV
@@ -288,12 +294,20 @@ http://91.226.96.110:5555/TTV/index.m3u8
 http://38.64.72.148:80/hls/modn/list/4013/chunklist1.m3u8
 #EXTINF:-1 tvg-id="台视新闻" tvg-name="台视新闻" tvg-logo="https://live.fanmingming.cn/tv/台视新闻.png" group-title="港澳台频道",台视新闻
 http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8
+#EXTINF:-1 tvg-id="哈尔滨影视频道" tvg-name="哈尔滨影视频道" tvg-logo="https://img.freetv.us.ci/%E5%93%88%E5%B0%94%E6%BB%A8%E5%BD%B1%E8%A7%86%E9%A2%91%E9%81%93.png" group-title="港澳台频道",哈尔滨影视频道
+https://stream.hrbtv.net/yspd/playlist.m3u8
 #EXTINF:-1 tvg-id="唯心电视" tvg-name="唯心电视" tvg-logo="https://img.freetv.us.ci/%E5%94%AF%E5%BF%83%E7%94%B5%E8%A7%86.png" group-title="港澳台频道",唯心电视
 http://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/playlist.m3u8
 #EXTINF:-1 tvg-id="唯心电视" tvg-name="唯心电视" tvg-logo="https://img.freetv.us.ci/%E5%94%AF%E5%BF%83%E7%94%B5%E8%A7%86.png" group-title="港澳台频道",唯心电视
 https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w1177047531.m3u8
 #EXTINF:-1 tvg-name="大立电视台" tvg-logo="https://gitee.com/suxuang/TVlogo/raw/main/img/dalitv.png" group-title="港澳台频道",大立电视台
 http://www.dalitv.com.tw:4568/live/dali/index.m3u8
+#EXTINF:-1 tvg-id="天映电影" tvg-name="天映电影" tvg-logo="https://img.freetv.us.ci/%E5%A4%A9%E6%98%A0%E7%94%B5%E5%BD%B1.png" group-title="港澳台频道",天映电影
+https://cdn3.indevs.in/stream/live/typd/
+#EXTINF:-1 tvg-id="天映电影" tvg-name="天映电影" tvg-logo="https://img.freetv.us.ci/%E5%A4%A9%E6%98%A0%E7%94%B5%E5%BD%B1.png" group-title="港澳台频道",天映电影
+https://hrtv.118138.xyz/hr/5aSp5pig55S15b2x.m3u8
+#EXTINF:-1 tvg-id="天映经典" tvg-name="天映经典" tvg-logo="https://img.freetv.us.ci/%E5%A4%A9%E6%98%A0%E7%BB%8F%E5%85%B8.png" group-title="港澳台频道",天映经典
+https://cdn3.indevs.in/stream/live/ccm/
 #EXTINF:-1 tvg-id="寰宇新闻" tvg-name="寰宇新闻" tvg-logo="https://img.freetv.us.ci/%E5%AF%B0%E5%AE%87%E6%96%B0%E9%97%BB.png" group-title="港澳台频道",寰宇新闻
 https://hrtv.118138.xyz/hr/5a-w5a6H5paw6Ze7.m3u8
 #EXTINF:-1 tvg-id="寰宇新闻" tvg-name="寰宇新闻" tvg-logo="https://img.freetv.us.ci/%E5%AF%B0%E5%AE%87%E6%96%B0%E9%97%BB.png" group-title="港澳台频道",寰宇新闻
@@ -340,6 +354,8 @@ http://php.jdshipin.com:8880/TVOD/iptv.php?id=as
 http://cdn6.163189.xyz/163189/amzy
 #EXTINF:-1 tvg-id="环球电视" tvg-name="环球电视" tvg-logo="https://live.fanmingming.cn/tv/环球电视台.png" group-title="港澳台频道",环球电视
 http://utv1.hqtvzb.com:9999/hls/world.m3u8
+#EXTINF:-1 tvg-id="纬来电影台" tvg-name="纬来电影台" tvg-logo="https://img.freetv.us.ci/%E7%BA%AC%E6%9D%A5%E7%94%B5%E5%BD%B1%E5%8F%B0.png" group-title="港澳台频道",纬来电影台
+https://hrtv.118138.xyz/hr/57qs5p2l55S15b2x.m3u8
 #EXTINF:-1 tvg-id="纬来精采" tvg-name="纬来精采台" tvg-logo="https://gitee.com/suxuang/epglogo/raw/master/gangaotai/Weilai7.png" group-title="港澳台频道",纬来精采
 http://61.221.215.25:8800/hls/48/index.m3u8
 #EXTINF:-1 tvg-id="美亚C+" tvg-name="美亚C+" tvg-logo="https://gitee.com/suxuang/logo/raw/master/logo/美亚C.png" group-title="港澳台频道",美亚C+
@@ -559,22 +575,6 @@ https://lightning-tracesport-samsungau.amagi.tv/playlist1080p.m3u8
 https://wildearth-plex.amagi.tv/masterR1080p.m3u8
 #EXTINF:-1 group-title="国际频道",WionNews
 https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8
-#EXTINF:-1 tvg-id="CHC动作电影" tvg-name="CHC动作电影" tvg-logo="https://img.freetv.us.ci/CHC%E5%8A%A8%E4%BD%9C%E7%94%B5%E5%BD%B1.png" group-title="电影",CHC动作电影
-http://120.238.94.82:9901/tsfile/live/1052_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CHC家庭影院" tvg-name="CHC家庭影院" tvg-logo="https://img.freetv.us.ci/CHC%E5%AE%B6%E5%BA%AD%E5%BD%B1%E9%99%A2.png" group-title="电影",CHC家庭影院
-http://120.238.94.82:9901/tsfile/live/1051_1.m3u8?key=txiptv&playlive=1&authid=0
-#EXTINF:-1 tvg-id="CHC影迷电影" tvg-name="CHC影迷电影" tvg-logo="https://img.freetv.us.ci/CHC%E5%BD%B1%E8%BF%B7%E7%94%B5%E5%BD%B1.png" group-title="电影",CHC影迷电影
-http://38.75.136.137:98/gslb/dsdqpub/chchd.m3u8?auth=testpub
-#EXTINF:-1 tvg-id="哈尔滨影视频道" tvg-name="哈尔滨影视频道" tvg-logo="https://img.freetv.us.ci/%E5%93%88%E5%B0%94%E6%BB%A8%E5%BD%B1%E8%A7%86%E9%A2%91%E9%81%93.png" group-title="电影",哈尔滨影视频道
-https://stream.hrbtv.net/yspd/playlist.m3u8
-#EXTINF:-1 tvg-id="天映电影" tvg-name="天映电影" tvg-logo="https://img.freetv.us.ci/%E5%A4%A9%E6%98%A0%E7%94%B5%E5%BD%B1.png" group-title="电影",天映电影
-https://cdn3.indevs.in/stream/live/typd/
-#EXTINF:-1 tvg-id="天映电影" tvg-name="天映电影" tvg-logo="https://img.freetv.us.ci/%E5%A4%A9%E6%98%A0%E7%94%B5%E5%BD%B1.png" group-title="电影",天映电影
-https://hrtv.118138.xyz/hr/5aSp5pig55S15b2x.m3u8
-#EXTINF:-1 tvg-id="天映经典" tvg-name="天映经典" tvg-logo="https://img.freetv.us.ci/%E5%A4%A9%E6%98%A0%E7%BB%8F%E5%85%B8.png" group-title="电影",天映经典
-https://cdn3.indevs.in/stream/live/ccm/
-#EXTINF:-1 tvg-id="纬来电影台" tvg-name="纬来电影台" tvg-logo="https://img.freetv.us.ci/%E7%BA%AC%E6%9D%A5%E7%94%B5%E5%BD%B1%E5%8F%B0.png" group-title="电影",纬来电影台
-https://hrtv.118138.xyz/hr/57qs5p2l55S15b2x.m3u8
 #EXTINF:-1 tvg-logo="https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/三国演义.png" group-title="电视剧频道", 三国演义
 https://live.metshop.top/huya/11602081
 #EXTINF:-1 tvg-logo="https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/电视剧.png" group-title="电视剧频道",与凤行
