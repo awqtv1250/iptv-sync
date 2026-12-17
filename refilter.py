@@ -77,7 +77,7 @@ def write(path, entries, header="#EXTM3U"):
             f.write(url + "\n")
 
 
-GROUP_ORDER = ["央视卫视", "港澳台频道", "国际频道", "电影", "电视剧频道",
+GROUP_ORDER = ["央视卫视", "港澳台频道", "地方频道", "国际频道", "电影", "电视剧频道",
                "纪录片", "动画频道", "数字频道", "4K频道", "新闻"]
 
 
@@ -93,6 +93,8 @@ def normalize_sort(entries):
                        'group-title="数字频道"', m) for m in meta]
         meta = [re.sub(r'group-title="(虎牙影视|斗鱼影视)"',
                        'group-title="点播电影"', m) for m in meta]
+        meta = [re.sub(r'group-title="☘️[^"]*频道"',
+                       'group-title="地方频道"', m) for m in meta]
         out.append((meta, url))
     def key(e):
         meta = e[0]
