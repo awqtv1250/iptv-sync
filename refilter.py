@@ -77,8 +77,8 @@ def write(path, entries, header="#EXTM3U"):
             f.write(url + "\n")
 
 
-GROUP_ORDER = ["央视卫视", "港澳台频道", "地方频道", "国际频道", "电视剧频道",
-               "纪录片", "动画频道", "数字频道", "4K频道", "新闻"]
+GROUP_ORDER = ["4K频道", "央视卫视", "港澳台频道", "地方频道", "国际频道",
+               "电视剧频道", "点播电影", "春晚频道", "动画频道", "数字频道"]
 
 
 def normalize_sort(entries):
