@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""Re-check the suxuang upstream and regenerate the four split playlists.
+"""Daily re-check: suxuang + FreeTV, keep explicitly playable, merge.
 
-Classification (same rule the user chose on 2026-12-17):
-  ok       -> stream URL answers 200/206
-  dead     -> stream URL answers 404/500 (confirmed gone, removed)
-  other    -> timeout / 403 / anything else (kept; may be mainland-only)
-filtered = ok + other. Upstream URL comes from env SUXUANG_URL (secret),
-never hard-code it. Designed to run daily in GitHub Actions on the
-iptv-sync repo and commit the four .m3u files only when they change.
+suxuang: ok=200/206, dead=404/500, other=timeout/403/... (kept in filtered)
+FreeTV : only ok channels are kept (user: 不能用的去掉)
+merged = FreeTV ok first, then suxuang ok, deduped by stream URL.
+Writes suxuang-ok/dead/other/filtered + suxuang-merged.m3u.
+SUXUANG_URL from env; FREETV_URL env or public default.
 """
 import concurrent.futures
 import os
@@ -18,15 +16,20 @@ import urllib.error
 UA = {"User-Agent": "okhttp/4.9.3"}
 TIMEOUT = 8
 WORKERS = 32
+FREETV_DEFAULT = "http://freetv.us.ci/live.m3u"
 
 
 def parse(text):
     entries, pending = [], []
     for line in text.splitlines():
         line = line.strip()
-        if not line or line == "#EXTM3U":
+        if not line or line.startswith("#EXTM3U"):
             continue
+        if line.startswith("#http://") or line.startswith("#https://"):
+            continue  # commented-out alternate URL, not playable
         if line.startswith("#"):
+            if line.startswith("#EXTINF") and any(p.startswith("#EXTINF") for p in pending):
+                pending = []  # previous channel had no URL -> drop
             pending.append(line)
         else:
             entries.append((pending, line))
@@ -38,20 +41,25 @@ def check(url):
     req = urllib.request.Request(url, headers={**UA, "Range": "bytes=0-1023"})
     try:
         with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
-            r.read(1024)
-            return r.status
+            return r.status if r.read(1024) else 0
     except urllib.error.HTTPError as e:
         return e.code
     except Exception:
         return 0
 
 
-def write(path, entries):
+def fetch(url):
+    req = urllib.request.Request(url, headers=UA)
+    return urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+
+
+def write(path, entries, header="#EXTM3U"):
     with open(path, "w", encoding="utf-8") as f:
-        f.write("#EXTM3U\n")
+        f.write(header + "\n")
         for meta, url in entries:
             for m in meta:
-                f.write(m + "\n")
+                if m.startswith("#EXTINF") or m.startswith("#EXTVLCOPT") or m.startswith("#KODIPROP"):
+                    f.write(m + "\n")
             f.write(url + "\n")
 
 
@@ -59,25 +67,51 @@ def main():
     src = os.environ.get("SUXUANG_URL")
     if not src:
         sys.exit("SUXUANG_URL env not set")
-    req = urllib.request.Request(src, headers=UA)
-    text = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
-    entries = parse(text)
+    entries = parse(fetch(src))
     if not entries:
-        sys.exit("upstream returned no channels; keeping old files")
+        sys.exit("suxuang upstream returned no channels; keeping old files")
     with concurrent.futures.ThreadPoolExecutor(WORKERS) as ex:
         codes = list(ex.map(lambda e: check(e[1]), entries))
     ok = [e for e, c in zip(entries, codes) if c in (200, 206)]
     dead = [e for e, c in zip(entries, codes) if c in (404, 500)]
     other = [e for e, c in zip(entries, codes) if c not in (200, 206, 404, 500)]
-    # Safety: if almost everything suddenly fails, upstream/route is broken,
-    # not the channels -- keep yesterday's files instead of wiping the list.
     if len(ok) < len(entries) * 0.1:
         sys.exit(f"only {len(ok)}/{len(entries)} ok; suspect upstream outage, aborting")
     write("suxuang-ok.m3u", ok)
     write("suxuang-dead.m3u", dead)
     write("suxuang-other.m3u", other)
     write("suxuang-filtered.m3u", ok + other)
-    print(f"total={len(entries)} ok={len(ok)} dead={len(dead)} other={len(other)}")
+
+    free_ok = []
+    try:
+        free_entries = parse(fetch(os.environ.get("FREETV_URL", FREETV_DEFAULT)))
+        with concurrent.futures.ThreadPoolExecutor(WORKERS) as ex:
+            fcodes = list(ex.map(lambda e: check(e[1]), free_entries))
+        # one retry for failures before dropping
+        idx = [i for i, c in enumerate(fcodes) if c not in (200, 206)]
+        if idx:
+            with concurrent.futures.ThreadPoolExecutor(16) as ex:
+                retry = list(ex.map(lambda i: check(free_entries[i][1]), idx))
+            for i, c in zip(idx, retry):
+                if c in (200, 206):
+                    fcodes[i] = c
+        free_ok = [e for e, c in zip(free_entries, fcodes) if c in (200, 206)]
+        if len(free_ok) < len(free_entries) * 0.3:
+            print(f"freetv only {len(free_ok)}/{len(free_entries)} ok; skipping freetv in merge")
+            free_ok = []
+    except Exception as e:
+        print(f"freetv fetch/check failed ({e}); merging suxuang only")
+
+    seen, merged = set(), []
+    for e in free_ok + ok:  # FreeTV first (user 2026-12-18)
+        if e[1] in seen:
+            continue
+        seen.add(e[1])
+        merged.append(e)
+    write("suxuang-merged.m3u", merged,
+          '#EXTM3U x-tvg-url="https://epg.112114.xyz/pp.xml"')
+    print(f"suxuang total={len(entries)} ok={len(ok)} dead={len(dead)} other={len(other)} "
+          f"freetv_ok={len(free_ok)} merged={len(merged)}")
 
 
 if __name__ == "__main__":
