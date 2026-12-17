@@ -9,6 +9,7 @@ SUXUANG_URL from env; FREETV_URL env or public default.
 """
 import concurrent.futures
 import os
+import re
 import sys
 import urllib.request
 import urllib.error
@@ -76,6 +77,27 @@ def write(path, entries, header="#EXTM3U"):
             f.write(url + "\n")
 
 
+GROUP_ORDER = ["央视卫视", "央视频道", "卫视频道", "港澳台频道", "国际频道", "电影",
+               "电视剧频道", "纪录片", "动画频道", "数字频道", "4K频道", "新闻"]
+
+
+def normalize_sort(entries):
+    """港澳台/港澳台频道/港澳代理并成一个分组，全表按分组+频道名排序（用户 2026-12-18）。"""
+    out = []
+    for meta, url in entries:
+        meta = [re.sub(r'group-title="(港澳台|港澳台频道|港澳代理)"',
+                       'group-title="港澳台频道"', m) for m in meta]
+        out.append((meta, url))
+    def key(e):
+        meta = e[0]
+        m = re.search(r'group-title="([^"]*)"', meta[-1]) if meta else None
+        g = m.group(1) if m else ""
+        name = meta[-1].rsplit(",", 1)[-1].strip() if meta else ""
+        rank = GROUP_ORDER.index(g) if g in GROUP_ORDER else 100
+        return (rank, g, name)
+    return sorted(out, key=key)
+
+
 def main():
     src = os.environ.get("SUXUANG_URL")
     if not src:
@@ -94,7 +116,7 @@ def main():
     other = [e for e, c in zip(entries, codes) if c not in (200, 206, 404, 500)]
     if len(ok) < len(entries) * 0.1:
         sys.exit(f"only {len(ok)}/{len(entries)} ok; suspect upstream outage, aborting")
-    write("suxuang-ok.m3u", ok)
+    write("suxuang-ok.m3u", normalize_sort(ok))
     write("suxuang-dead.m3u", dead)
     write("suxuang-other.m3u", other)
     write("suxuang-filtered.m3u", ok + other)
@@ -128,7 +150,7 @@ def main():
             continue
         seen.add(e[1])
         merged.append(e)
-    write("suxuang-merged.m3u", merged,
+    write("suxuang-merged.m3u", normalize_sort(merged),
           '#EXTM3U x-tvg-url="https://epg.112114.xyz/pp.xml"')
     print(f"suxuang total={len(entries)} ok={len(ok)} dead={len(dead)} other={len(other)} "
           f"freetv_ok={len(free_ok)} merged={len(merged)}")
