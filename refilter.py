@@ -120,6 +120,10 @@ def main():
     with concurrent.futures.ThreadPoolExecutor(WORKERS) as ex:
         results = list(ex.map(lambda e: check(e[1]), entries))
     codes = [c for c, _ in results]
+    # 龙华 cdn8 海外返回过期页但国内可播（用户 2026-12-18 确认），白名单保留
+    for i, (meta, url) in enumerate(entries):
+        if "cdn8.163189.xyz" in url and any("龙华" in m for m in meta):
+            codes[i] = 200
     entries = [(meta, final) for (meta, _), (_, final) in zip(entries, results)]
     ok = [e for e, c in zip(entries, codes) if c in (200, 206)]
     # 港澳代理组凤凰三条一帧一帧，用户 2026-12-18 要求删除（其他组已有凤凰）
