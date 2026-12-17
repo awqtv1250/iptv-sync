@@ -88,6 +88,8 @@ def main():
     codes = [c for c, _ in results]
     entries = [(meta, final) for (meta, _), (_, final) in zip(entries, results)]
     ok = [e for e, c in zip(entries, codes) if c in (200, 206)]
+    # 港澳代理组凤凰三条一帧一帧，用户 2026-12-18 要求删除（其他组已有凤凰）
+    ok = [e for e in ok if not (any('group-title="港澳代理"' in m for m in e[0]) and any("凤凰" in m for m in e[0]))]
     dead = [e for e, c in zip(entries, codes) if c in (404, 500)]
     other = [e for e, c in zip(entries, codes) if c not in (200, 206, 404, 500)]
     if len(ok) < len(entries) * 0.1:
