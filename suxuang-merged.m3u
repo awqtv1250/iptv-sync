@@ -59,6 +59,8 @@ https://0472.org/hls/cgtn.m3u8
 https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8
 #EXTINF:-1 tvg-id="三沙卫视" tvg-name="三沙卫视" tvg-logo="https://img.freetv.us.ci/%E4%B8%89%E6%B2%99%E5%8D%AB%E8%A7%86.png" group-title="央视卫视",三沙卫视
 https://livessws.hnntv.cn/live/ssws_260111hnntv.m3u8
+#EXTINF:-1 tvg-id="东南卫视" tvg-name="东南卫视" tvg-logo="https://img.freetv.us.ci/%E4%B8%9C%E5%8D%97%E5%8D%AB%E8%A7%86.png" group-title="央视卫视",东南卫视
+http://120.238.84.45:9901/tsfile/live/1065_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="东方卫视" tvg-name="东方卫视" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/东方卫视.png" http-user-agent="AptvPlayer-UA" group-title="央视卫视",东方卫视
 http://bp-resource-dfl.bestv.cn/155/3/video.m3u8
 #EXTINF:-1 tvg-id="东方卫视4K" tvg-name="东方卫视4K" tvg-logo="https://img.freetv.us.ci/%E4%B8%9C%E6%96%B9%E5%8D%AB%E8%A7%86.png" group-title="央视卫视",东方卫视4K
@@ -245,8 +247,6 @@ http://61.221.215.25:8800/hls/9/index.m3u8
 https://cdn3.indevs.in/stream/live/tvbc/
 #EXTINF:-1 tvg-id="TVB华丽翡翠" tvg-name="TVB华丽翡翠" tvg-logo="https://img.freetv.us.ci/TVB%E5%8D%8E%E4%B8%BD%E7%BF%A1%E7%BF%A0.png" group-title="港澳台频道",TVB华丽翡翠
 https://cdn3.indevs.in/stream/live/hlt/
-#EXTINF:-1 tvg-id="TVB娱乐新闻台" tvg-name="TVB娱乐新闻台" tvg-logo="https://img.freetv.us.ci/TVBEntertainment.svg" group-title="港澳台频道",TVB娱乐新闻台
-https://hrtv.118138.xyz/hr/VFZC5aix5LmQ5paw6Ze7.m3u8
 #EXTINF:-1 tvg-name="TVB娱乐新闻台" tvg-logo="https://live.fanmingming.cn/tv/TVB娱乐新闻台.png" group-title="港澳台频道",TVB娱乐新闻台
 http://php.jdshipin.com/TVOD/iptv.php?id=tvbylxw
 #EXTINF:-1 tvg-id="TVB无线新闻" tvg-name="无线新闻" tvg-logo="https://live.fanmingming.cn/tv/无线新闻台.png" group-title="港澳台频道",TVB无线新闻
@@ -275,6 +275,8 @@ http://cdn5.163189.xyz/163189/viu
 http://61.221.215.25:8800/hls/41/index.m3u8
 #EXTINF:-1 tvg-id="东森新闻" tvg-name="东森新闻" tvg-logo="https://img.freetv.us.ci/%E4%B8%9C%E6%A3%AE%E6%96%B0%E9%97%BB.png" group-title="港澳台频道",东森新闻
 http://50.7.38.210:8072/ettvnews/playlist.m3u8?tid=mcd0148723081a&ct=11534127487&tsum=a0596cb1ee5d7e49fc660ba5983f8cef
+#EXTINF:-1 tvg-id="东森电影" tvg-name="东森电影" tvg-logo="https://img.freetv.us.ci/%E4%B8%9C%E6%A3%AE%E7%94%B5%E5%BD%B1.png" group-title="港澳台频道",东森电影
+https://hrtv.118138.xyz/hr/5Lic5qOu55S15b2x.m3u8
 #EXTINF:-1 tvg-id="东森美洲" tvg-name="东森美洲" tvg-logo="" group-title="港澳台频道",东森美洲
 http://38.64.72.148:80/hls/modn/list/2015/chunklist1.m3u8
 #EXTINF:-1 tvg-id="东森超视" tvg-name="东森超视" tvg-logo="" group-title="港澳台频道",东森超视
@@ -307,6 +309,8 @@ http://50.7.38.210:8072/ctv_taiwan/playlist.m3u8?tid=m33b41eb996d0&ct=18336&tsum
 http://43.152.224.209/qctv.fengshows.cn/live/0701pcc72.flv
 #EXTINF:-1 tvg-name="凤凰卫视" tvg-logo="https://live.fanmingming.cn/tv/凤凰卫视频道.png" group-title="港澳台频道",凤凰卫视台
 http://php.jdshipin.com/TVOD/iptv.php?id=fhzw
+#EXTINF:-1 tvg-id="凤凰资讯" tvg-name="凤凰资讯" tvg-logo="https://img.freetv.us.ci/%E5%87%A4%E5%87%B0%E8%B5%84%E8%AE%AF.png" group-title="港澳台频道",凤凰资讯
+http://183.239.248.218:8181/tsfile/live/1015_1.m3u8?key=txiptv&playlive=1&authid=0
 #EXTINF:-1 tvg-id="凤凰资讯" tvg-name="凤凰资讯" tvg-logo="https://live.fanmingming.cn/tv/凤凰卫视资讯台.png" group-title="港澳台频道",凤凰资讯
 http://43.152.224.209/qctv.fengshows.cn/live/0701pin72.flv
 #EXTINF:-1 tvg-name="凤凰资讯" tvg-logo="https://live.fanmingming.cn/tv/凤凰资讯频道.png" group-title="港澳台频道",凤凰资讯台
@@ -343,8 +347,12 @@ https://mobile.ccdntech.com/transcoder/_definst_/vod164_Live/live/chunklist_w117
 http://www.dalitv.com.tw:4568/live/dali/index.m3u8
 #EXTINF:-1 tvg-id="天映电影" tvg-name="天映电影" tvg-logo="https://img.freetv.us.ci/%E5%A4%A9%E6%98%A0%E7%94%B5%E5%BD%B1.png" group-title="港澳台频道",天映电影
 https://cdn3.indevs.in/stream/live/typd/
+#EXTINF:-1 tvg-id="天映电影" tvg-name="天映电影" tvg-logo="https://img.freetv.us.ci/%E5%A4%A9%E6%98%A0%E7%94%B5%E5%BD%B1.png" group-title="港澳台频道",天映电影
+https://hrtv.118138.xyz/hr/5aSp5pig55S15b2x.m3u8
 #EXTINF:-1 tvg-id="天映经典" tvg-name="天映经典" tvg-logo="https://img.freetv.us.ci/%E5%A4%A9%E6%98%A0%E7%BB%8F%E5%85%B8.png" group-title="港澳台频道",天映经典
 https://cdn3.indevs.in/stream/live/ccm/
+#EXTINF:-1 tvg-id="天映经典" tvg-name="天映经典" tvg-logo="https://img.freetv.us.ci/%E5%A4%A9%E6%98%A0%E7%BB%8F%E5%85%B8.png" group-title="港澳台频道",天映经典
+https://hrtv.118138.xyz/hr/5aSp5pig57uP5YW4.m3u8
 #EXTINF:-1 tvg-id="寰宇新闻" tvg-name="寰宇新闻" tvg-logo="https://img.freetv.us.ci/%E5%AF%B0%E5%AE%87%E6%96%B0%E9%97%BB.png" group-title="港澳台频道",寰宇新闻
 https://hrtv.118138.xyz/hr/5a-w5a6H5paw6Ze7.m3u8
 #EXTINF:-1 tvg-id="寰宇新闻" tvg-name="寰宇新闻" tvg-logo="https://img.freetv.us.ci/%E5%AF%B0%E5%AE%87%E6%96%B0%E9%97%BB.png" group-title="港澳台频道",寰宇新闻
@@ -399,10 +407,14 @@ http://php.jdshipin.com:8880/TVOD/iptv.php?id=as
 http://cdn6.163189.xyz/163189/amzy
 #EXTINF:-1 tvg-id="环球电视" tvg-name="环球电视" tvg-logo="https://live.fanmingming.cn/tv/环球电视台.png" group-title="港澳台频道",环球电视
 http://utv1.hqtvzb.com:9999/hls/world.m3u8
+#EXTINF:-1 tvg-id="纬来电影台" tvg-name="纬来电影台" tvg-logo="https://img.freetv.us.ci/%E7%BA%AC%E6%9D%A5%E7%94%B5%E5%BD%B1%E5%8F%B0.png" group-title="港澳台频道",纬来电影台
+https://hrtv.118138.xyz/hr/57qs5p2l55S15b2x.m3u8
 #EXTINF:-1 tvg-id="纬来精采" tvg-name="纬来精采台" tvg-logo="https://gitee.com/suxuang/epglogo/raw/master/gangaotai/Weilai7.png" group-title="港澳台频道",纬来精采
 http://61.221.215.25:8800/hls/48/index.m3u8
 #EXTINF:-1 tvg-id="美亚C+" tvg-name="美亚C+" tvg-logo="https://gitee.com/suxuang/logo/raw/master/logo/美亚C.png" group-title="港澳台频道",美亚C+
 http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/03.m3u8
+#EXTINF:-1 tvg-id="美亞電影台" tvg-name="美亞電影台" tvg-logo="" group-title="港澳台频道",美亞電影台
+https://hrtv.118138.xyz/hr/576O5Lqe6Zu75b2x5Y-w.m3u8
 #EXTINF:-1 tvg-id="美食星球" tvg-name="美食星球" tvg-logo="https://img.freetv.us.ci/%E7%BE%8E%E9%A3%9F%E6%98%9F%E7%90%83.png" group-title="港澳台频道",美食星球
 http://167.88.62.43:64017/0.ts
 #EXTINF:-1 tvg-id="翡翠剧集台" tvg-name="翡翠剧集台" tvg-logo="https://img.freetv.us.ci/%E7%BF%A1%E7%BF%A0%E5%89%A7%E9%9B%86.png" group-title="港澳台频道",翡翠剧集台
@@ -517,6 +529,8 @@ https://ali-m-l.cztv.com/channels/lantian/channel002/1080p.m3u8
 http://120.76.248.139/live/bfgd/4200000147.m3u8
 #EXTINF:-1 group-title="地方频道",生态环境
 http://120.76.248.139/live/bfgd/4200000149.m3u8
+#EXTINF:-1 tvg-id="第一财经" tvg-name="第一财经" tvg-logo="https://live.fanmingming.cn/tv/上海第一财经.png" group-title="地方频道",第一财经
+http://8.138.7.223/tv/shtv.php?id=dycj
 #EXTINF:-1 tvg-id="苏州文化生活" tvg-name="苏州文化生活" tvg-logo="https://gitee.com/suxuang/epglogo/raw/master/jiangsu/Suzhou3.png" group-title="地方频道",苏州文化生活
 https://live-auth.51kandianshi.com/szgd/csztv3.m3u8
 #EXTINF:-1 tvg-id="苏州新闻综合" tvg-name="苏州新闻综合" tvg-logo="https://gitee.com/suxuang/epglogo/raw/master/jiangsu/Suzhou1.png" group-title="地方频道",苏州新闻综合
@@ -767,6 +781,8 @@ https://live.metshop.top/huya/11352871
 https://live.metshop.top/huya/29465863
 #EXTINF:-1 tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/埋堆堆.png" group-title="电视剧频道",鹿鼎记
 https://live.metshop.top/huya/23650774
+#EXTINF:-1 tvg-logo="https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/电影.png" group-title="点播电影",倩女幽魂妖魔道
+http://jsmov2.a.yximgs.com/bs3/video-hls/5232901391302199073_hlsb.m3u8
 #EXTINF:-1 tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/斗鱼.png" group-title="点播电影",冰冰影剧
 http://www.goodiptv.club/douyu/74374
 #EXTINF:-1 tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/斗鱼.png" group-title="点播电影",刀刀影院
@@ -879,8 +895,6 @@ https://alimov2.a.kwimgs.com/upic/2023/01/06/16/BMjAyMzAxMDYxNjMxMTNfNDAzMDAxOTl
 https://alimov2.a.kwimgs.com/upic/2023/01/06/16/BMjAyMzAxMDYxNjMxMTRfNDAzMDAxOTlfOTI4OTY2ODE2MTBfMF8z_b_B11a778e34390a21de42d407e94f45b91.mp4
 #EXTINF:-1 tvg-id="2024年春晚" tvg-name="2024年春晚" tvg-logo="https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png" group-title="春晚频道",2024年春晚
 https://p2.bdstatic.com/rtmp.liveshow.lss-user.baidubce.com/live/stream_bduid_6488563992_8982723413/merged_1707497046297_88536_25144_41936.m3u8
-#EXTINF:-1 tvg-id="2025年春晚" tvg-name="2025年春晚" tvg-logo="https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png" group-title="春晚频道",2025年春晚 4K
-https://svip.high24-playback.com/20250129/17159_7bca93c4/2000k/hls/mixed.m3u8
 #EXTINF:-1 tvg-logo="https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/七龙珠.png" group-title="动画频道",七龙珠
 https://live.metshop.top/huya/11601966
 #EXTINF:-1 tvg-logo="https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/中华小当家.png" group-title="动画频道",中华小当家
